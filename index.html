@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIS-121 OOP — Complete Study Guide | PIEAS</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Code+Pro:wght@400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1b2d;
+    --navy-mid: #1a2d45;
+    --navy-light: #243b55;
+    --accent: #e8a020;
+    --accent-soft: #f5c96a;
+    --teal: #2cb8b8;
+    --teal-dark: #1a8585;
+    --red: #e05252;
+    --green: #3db87a;
+    --bg: #f4f6f9;
+    --bg-card: #ffffff;
+    --text: #1c2637;
+    --text-muted: #5a6a80;
+    --border: #d8e0ec;
+    --code-bg: #1e2d40;
+    --code-text: #a8d8ea;
+    --highlight: #fff8e7;
+    --shadow: 0 4px 24px rgba(15,27,45,0.10);
+    --shadow-hover: 0 8px 40px rgba(15,27,45,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 15px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1e4976 100%);
+    color: white;
+    padding: 60px 40px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(44,184,184,0.12) 0%, transparent 65%),
+                radial-gradient(ellipse at 20% 80%, rgba(232,160,32,0.10) 0%, transparent 55%);
+  }
+  header .badge {
+    display: inline-block;
+    background: rgba(232,160,32,0.2);
+    border: 1px solid rgba(232,160,32,0.5);
+    color: var(--accent-soft);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.15;
+    position: relative;
+  }
+  header h1 span { color: var(--accent-soft); }
+  header p.subtitle {
+    margin-top: 14px;
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+  header .meta-pills {
+    display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+    margin-top: 24px;
+  }
+  header .pill {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.85);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--navy-mid);
+    position: sticky; top: 0; z-index: 100;
+    border-bottom: 2px solid var(--accent);
+  }
+  nav ul {
+    list-style: none;
+    display: flex; gap: 0;
+    overflow-x: auto;
+    padding: 0 20px;
+    scrollbar-width: none;
+  }
+  nav ul::-webkit-scrollbar { display: none; }
+  nav a {
+    display: block;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    padding: 14px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color 0.2s, border-bottom 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+  nav a:hover { color: var(--accent-soft); border-bottom-color: var(--accent); }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 50px 24px; }
+
+  section { margin-bottom: 70px; }
+
+  .section-header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 36px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-icon {
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .icon-blue { background: rgba(44,184,184,0.12); }
+  .icon-gold { background: rgba(232,160,32,0.12); }
+  .icon-red  { background: rgba(224,82,82,0.12); }
+  .icon-green{ background: rgba(61,184,122,0.12); }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .section-number {
+    font-size: 12px; font-weight: 600; letter-spacing: 2px;
+    color: var(--text-muted); text-transform: uppercase;
+  }
+
+  /* ── TOPIC CARDS ── */
+  .topic-grid { display: grid; gap: 28px; }
+  .topic-card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: box-shadow 0.3s, transform 0.3s;
+  }
+  .topic-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+
+  .topic-header {
+    background: var(--navy);
+    color: white;
+    padding: 18px 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .topic-tag {
+    background: var(--accent);
+    color: var(--navy);
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 10px;
+  }
+  .topic-header h3 { font-size: 1rem; font-weight: 600; }
+
+  .topic-body { padding: 24px; }
+
+  .question-block {
+    background: var(--highlight);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    font-style: italic;
+    color: #3a4a60;
+    font-size: 14.5px;
+  }
+  .question-block strong { font-style: normal; color: var(--navy); font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: 6px; }
+
+  .answer-block { margin-bottom: 20px; }
+  .answer-block h4 { font-size: 13px; font-weight: 700; color: var(--teal-dark); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .answer-block h4::before { content: '✓'; color: var(--green); }
+  .answer-block p { font-size: 14.5px; color: var(--text); line-height: 1.8; }
+
+  .why-block { background: #f0faf5; border: 1px solid #b2dfc9; border-radius: 10px; padding: 16px 20px; margin-top: 14px; }
+  .why-block strong { color: var(--green); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+  .why-block p { font-size: 13.5px; margin-top: 6px; color: #2d5a42; }
+
+  .pitfall-block { background: #fff2f2; border: 1px solid #f5b8b8; border-radius: 10px; padding: 16px 20px; margin-top: 12px; }
+  .pitfall-block strong { color: var(--red); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+  .pitfall-block p { font-size: 13.5px; margin-top: 6px; color: #5a2d2d; }
+
+  /* ── CODE BLOCKS ── */
+  pre {
+    background: var(--code-bg);
+    border-radius: 12px;
+    padding: 20px 24px;
+    overflow-x: auto;
+    margin: 16px 0;
+    border: 1px solid rgba(255,255,255,0.06);
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.3);
+  }
+  code {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 13px;
+    color: var(--code-text);
+    line-height: 1.7;
+  }
+  .kw { color: #c792ea; }
+  .cm { color: #637777; font-style: italic; }
+  .st { color: #addb67; }
+  .nm { color: #80cbc4; }
+  .fn { color: #82aaff; }
+  .op { color: #89ddff; }
+
+  /* ── OUTPUT TRACE ── */
+  .output-box {
+    background: #0d1f2d;
+    border: 1px solid #2a4a6b;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 14px;
+  }
+  .output-box .label { font-size: 10px; font-weight: 700; color: #4a8fa8; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px; }
+  .output-box code { color: #a8d8ea; }
+  .output-line { display: flex; gap: 10px; margin-bottom: 4px; }
+  .output-line .ln { color: #334455; font-size: 12px; width: 20px; flex-shrink: 0; }
+  .output-line .txt { color: #c5e8f5; font-size: 13px; }
+  .output-line .note { color: #5a8a6a; font-size: 12px; font-style: italic; margin-left: 10px; }
+
+  /* ── TIPS SECTION ── */
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .tip-card {
+    background: var(--bg-card);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    padding: 22px;
+    box-shadow: var(--shadow);
+  }
+  .tip-card .tip-icon { font-size: 28px; margin-bottom: 12px; }
+  .tip-card h4 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+  .tip-card p, .tip-card li { font-size: 13.5px; color: var(--text-muted); line-height: 1.75; }
+  .tip-card ul { padding-left: 18px; margin-top: 8px; }
+  .tip-card li { margin-bottom: 5px; }
+
+  .trap-card {
+    background: #fff8f0;
+    border: 1px solid #f5d5a0;
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .trap-card h4 { color: #c07010; }
+  .trap-card p, .trap-card li { color: #6a4010; }
+
+  .memory-hook {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    border-radius: 14px;
+    padding: 24px;
+    color: white;
+  }
+  .memory-hook h4 { color: var(--accent-soft); font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+  .memory-hook .acronym { font-size: 2.5rem; font-family: 'Playfair Display', serif; color: var(--accent); letter-spacing: 8px; display: block; margin: 10px 0; }
+  .memory-hook p { font-size: 13.5px; color: rgba(255,255,255,0.8); line-height: 1.75; }
+  .memory-hook ul { padding-left: 20px; margin-top: 8px; }
+  .memory-hook li { font-size: 13.5px; color: rgba(255,255,255,0.75); margin-bottom: 5px; }
+
+  /* ── MOCK EXAM ── */
+  .exam-header {
+    background: var(--navy);
+    color: white;
+    border-radius: 16px 16px 0 0;
+    padding: 30px 36px;
+    text-align: center;
+    border-bottom: 3px solid var(--accent);
+  }
+  .exam-header h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 6px; }
+  .exam-header p { color: rgba(255,255,255,0.65); font-size: 13px; }
+  .exam-meta { display: flex; gap: 30px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+  .exam-meta span { font-size: 12px; color: rgba(255,255,255,0.7); }
+  .exam-meta strong { color: var(--accent-soft); }
+
+  .exam-body {
+    background: var(--bg-card);
+    border-radius: 0 0 16px 16px;
+    border: 1px solid var(--border);
+    border-top: none;
+    padding: 36px;
+    box-shadow: var(--shadow);
+  }
+
+  .exam-section { margin-bottom: 40px; }
+  .exam-section-title {
+    background: var(--navy-light);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: flex; justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .exam-section-title .marks { color: var(--accent-soft); }
+
+  .exam-q {
+    padding: 16px 0;
+    border-bottom: 1px dashed var(--border);
+    display: grid;
+    grid-template-columns: 30px 1fr 60px;
+    gap: 12px;
+    align-items: start;
+  }
+  .exam-q:last-child { border-bottom: none; }
+  .q-num { font-weight: 700; color: var(--navy); font-size: 15px; padding-top: 2px; }
+  .q-text { font-size: 14.5px; line-height: 1.75; }
+  .q-text strong { color: var(--navy); }
+  .q-marks { color: var(--text-muted); font-size: 12px; text-align: right; padding-top: 4px; font-weight: 600; }
+
+  .exam-note {
+    background: var(--highlight);
+    border: 1px solid #f0d080;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #7a5a10;
+    margin-bottom: 20px;
+  }
+
+  /* ── ANSWER KEY ── */
+  .answer-key-wrapper {
+    border: 3px solid var(--navy);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .answer-key-header {
+    background: var(--navy);
+    color: white;
+    padding: 20px 30px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .answer-key-header h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; }
+  .confidential-badge {
+    background: var(--red);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+  }
+  .answer-key-body { background: var(--bg-card); padding: 30px 36px; }
+
+  .ak-item { margin-bottom: 36px; }
+  .ak-item h4 {
+    font-size: 13px; font-weight: 700; color: white;
+    background: var(--teal-dark);
+    padding: 8px 16px; border-radius: 8px;
+    display: flex; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .ak-item h4 span { color: rgba(255,255,255,0.7); font-weight: 400; }
+  .ak-answer { font-size: 14px; line-height: 1.85; color: var(--text); }
+  .ak-answer ul { padding-left: 20px; margin: 10px 0; }
+  .ak-answer li { margin-bottom: 6px; }
+  .marks-breakdown {
+    background: #f0f9ff;
+    border: 1px solid #b0d8f0;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 12px;
+  }
+  .marks-breakdown strong { color: #1a6090; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+  .marks-breakdown ul { padding-left: 18px; margin-top: 8px; }
+  .marks-breakdown li { font-size: 13px; color: #1a4060; margin-bottom: 4px; }
+
+  /* ── MISC ── */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 50px 0; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 50px; }
+  .toc-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    text-decoration: none;
+    color: var(--navy);
+    font-size: 13.5px;
+    font-weight: 500;
+    display: flex; align-items: center; gap: 10px;
+    transition: all 0.2s;
+    box-shadow: var(--shadow);
+  }
+  .toc-item:hover { background: var(--navy); color: white; transform: translateY(-2px); }
+  .toc-item .toc-icon { font-size: 18px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+  th { background: var(--navy); color: white; padding: 10px 14px; font-size: 13px; font-weight: 600; text-align: left; }
+  td { padding: 10px 14px; font-size: 13.5px; border-bottom: 1px solid var(--border); }
+  tr:nth-child(even) td { background: #f8fafc; }
+  tr:hover td { background: #edf2f8; }
+
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 20px; margin: 2px; }
+  .tag-blue { background: rgba(44,184,184,0.15); color: var(--teal-dark); }
+  .tag-gold { background: rgba(232,160,32,0.15); color: #b07010; }
+  .tag-red  { background: rgba(224,82,82,0.15);  color: var(--red); }
+  .tag-green{ background: rgba(61,184,122,0.15); color: #1a7a4a; }
+
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 30px;
+    font-size: 12.5px;
+  }
+  footer strong { color: rgba(255,255,255,0.8); }
+
+  @media (max-width: 600px) {
+    header { padding: 40px 20px; }
+    .exam-body, .answer-key-body { padding: 20px; }
+    .topic-body { padding: 16px; }
+    .exam-q { grid-template-columns: 24px 1fr 50px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════════════════════ -->
+<header>
+  <div class="badge">PIEAS · CIS-121 · BS(CIS) 2nd Semester</div>
+  <h1>Object-Oriented Programming<br><span>Complete Study Guide</span></h1>
+  <p class="subtitle">Based on Terminal Exam Papers · May 2025 & June 2024 · Compiled by AI Professor</p>
+  <div class="meta-pills">
+    <span class="pill">📚 4 Past Papers Analyzed</span>
+    <span class="pill">🎯 8 Core Topics Covered</span>
+    <span class="pill">✍️ Full Mock Exam Included</span>
+    <span class="pill">🔑 Detailed Answer Key</span>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════════════════════════ -->
+<nav>
+  <ul>
+    <li><a href="#toc">📋 Contents</a></li>
+    <li><a href="#concepts">🧠 Concepts</a></li>
+    <li><a href="#output-trace">💻 Output Tracing</a></li>
+    <li><a href="#code-writing">✍️ Code Writing</a></li>
+    <li><a href="#tips">⚡ Pro Tips</a></li>
+    <li><a href="#mock">📝 Mock Exam</a></li>
+    <li><a href="#answers">🔑 Answer Key</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+
+<!-- ── TABLE OF CONTENTS ── -->
+<div id="toc" class="toc-grid">
+  <a href="#t-inheritance" class="toc-item"><span class="toc-icon">🌳</span> Inheritance</a>
+  <a href="#t-polymorphism" class="toc-item"><span class="toc-icon">🔄</span> Polymorphism</a>
+  <a href="#t-interfaces" class="toc-item"><span class="toc-icon">📐</span> Interfaces</a>
+  <a href="#t-constructors" class="toc-item"><span class="toc-icon">🏗️</span> Constructors</a>
+  <a href="#t-exceptions" class="toc-item"><span class="toc-icon">⚠️</span> Exception Handling</a>
+  <a href="#t-generics" class="toc-item"><span class="toc-icon">🔧</span> Generics</a>
+  <a href="#t-copy" class="toc-item"><span class="toc-icon">📋</span> Deep vs Shallow Copy</a>
+  <a href="#t-gui" class="toc-item"><span class="toc-icon">🖥️</span> Layout Managers</a>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 1 — CONCEPT BREAKDOWNS
+══════════════════════════════════════════════════════════ -->
+<section id="concepts">
+  <div class="section-header">
+    <div class="section-icon icon-blue">🧠</div>
+    <div>
+      <div class="section-number">Section 01</div>
+      <h2>Concept Breakdowns &amp; Paper Analysis</h2>
+    </div>
+  </div>
+
+  <div class="topic-grid">
+
+    <!-- ── TOPIC 1: INHERITANCE ── -->
+    <div class="topic-card" id="t-inheritance">
+      <div class="topic-header">
+        <span class="topic-tag">Topic 1</span>
+        <h3>🌳 Inheritance — When, Why, and How</h3>
+      </div>
+      <div class="topic-body">
+        <div class="question-block">
+          <strong>Past Paper Q (May 2025, Q1-1)</strong>
+          In what situation is it essential to use inheritance in object-oriented programming?
+        </div>
+        <div class="answer-block">
+          <h4>Answer</h4>
+          <p>Inheritance is essential when you have a clear <strong>IS-A relationship</strong> between classes — where one class is a specialized version of another. Use it when multiple classes share a common set of attributes and behaviors, and you want to avoid duplicating code. Examples: <em>Dog IS-A Animal</em>, <em>SavingsAccount IS-A BankAccount</em>.</p>
+          <p style="margin-top:10px;">Key scenarios:</p>
+          <ul style="padding-left:20px; margin-top:8px; font-size:14px;">
+            <li>When subclasses need to <strong>extend or specialize</strong> a parent's behavior</li>
+            <li>When you want to achieve <strong>method overriding</strong> for polymorphism</li>
+            <li>When establishing a <strong>type hierarchy</strong> that models real-world relationships</li>
+          </ul>
+        </div>
+        <div class="why-block">
+          <strong>💡 Deep Explanation</strong>
+          <p>Inheritance promotes <strong>code reusability</strong>. The parent class defines shared behavior once; child classes inherit it automatically. This follows the DRY (Don't Repeat Yourself) principle. Without inheritance, every subclass would need to duplicate identical fields and methods.</p>
+        </div>
+        <div class="pitfall-block">
+          <strong>⚠️ Common Mistake</strong>
+          <p>Students confuse IS-A (inheritance) with HAS-A (composition). A Car HAS-A Engine — that's composition, not inheritance. A SportsCar IS-A Car — that's inheritance. If the relationship doesn't feel natural as "X is a Y," prefer composition.</p>
+        </div>
+
+        <div class="question-block" style="margin-top: 24px;">
+          <strong>Past Paper Q (May 2025, Q1-2)</strong>
+          In which situations is it better to use an interface instead of inheritance?
+        </div>
+        <div class="answer-block">
+          <h4>Answer</h4>
+          <p>Use an <strong>interface</strong> when:</p>
+          <ul style="padding-left:20px; margin-top:8px; font-size:14px;">
+            <li>Unrelated classes need to share a common <strong>contract/behavior</strong> (e.g., both Bird and Airplane can fly — they have nothing else in common)</li>
+            <li>You need <strong>multiple inheritance of type</strong> (Java classes can implement many interfaces but extend only one class)</li>
+            <li>You want to define behavior without dictating implementation</li>
+            <li>You're building a <strong>plug-in style architecture</strong> where different classes can be swapped</li>
+          </ul>
+        </div>
+        <div class="why-block">
+          <strong>💡 Interface vs Inheritance Rule of Thumb</strong>
+          <p>Ask: <em>"Does the child class share the IDENTITY of the parent?"</em> → Inheritance. Ask: <em>"Does the class need to PROMISE a certain capability?"</em> → Interface. A Printer and a Scanner both implement <code>Printable</code> but they don't share a parent — they just share a contract.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TOPIC 2: POLYMORPHISM ── -->
+    <div class="topic-card" id="t-polymorphism">
+      <div class="topic-header">
+        <span class="topic-tag">Topic 2</span>
+        <h3>🔄 Polymorphism — Static vs Dynamic</h3>
+      </div>
+      <div class="topic-body">
+        <div class="question-block">
+          <strong>Past Paper Q (May 2025, Q1-3 &amp; Q1-6)</strong>
+          What is static and dynamic polymorphism? What is the key role of polymorphism in OOP, and what difficulties arise if it is not provided?
+        </div>
+        <div class="answer-block">
+          <h4>Answer</h4>
+          <table>
+            <tr>
+              <th>Feature</th>
+              <th>Static Polymorphism</th>
+              <th>Dynamic Polymorphism</th>
+            </tr>
+            <tr>
+              <td><strong>Also called</strong></td>
+              <td>Compile-time polymorphism</td>
+              <td>Runtime polymorphism</td>
+            </tr>
+            <tr>
+              <td><strong>Achieved via</strong></td>
+              <td>Method overloading</td>
+              <td>Method overriding + Inheritance</td>
+            </tr>
+            <tr>
+              <td><strong>Resolution time</strong></td>
+              <td>At compile time</td>
+              <td>At runtime (JVM decides)</td>
+            </tr>
+            <tr>
+              <td><strong>Example</strong></td>
+              <td>Two <code>add()</code> methods with different parameters</td>
+              <td>Parent ref pointing to child object</td>
+            </tr>
+          </table>
+        </div>
+        <div class="why-block">
+          <strong>💡 Role of Polymorphism</strong>
+          <p><strong>Without polymorphism:</strong> You'd need separate method names for every type (e.g., <code>drawCircle()</code>, <code>drawSquare()</code> instead of just <code>draw()</code>). Code becomes rigid, verbose, and hard to extend. Adding a new shape would require changing every caller.<br><br>
+          <strong>With polymorphism:</strong> You write <code>shape.draw()</code> and the correct version executes based on the actual object type at runtime. This enables open/closed design — open for extension, closed for modification.</p>
+        </div>
+
+        <div class="question-block" style="margin-top:24px;">
+          <strong>Past Paper Q (May 2025, Q1-5)</strong>
+          How can polymorphisms be implemented using inheritance?
+        </div>
+        <div class="answer-block">
+          <h4>Answer</h4>
+          <p>Inheritance-based (dynamic) polymorphism uses three steps:</p>
+          <ul style="padding-left:20px; margin-top:8px; font-size:14px;">
+            <li><strong>Step 1:</strong> Create a parent class with a method</li>
+            <li><strong>Step 2:</strong> Create child classes that <code>@Override</code> that method</li>
+            <li><strong>Step 3:</strong> Use a parent-type reference variable pointing to a child object</li>
+          </ul>
+        </div>
+        <pre><code><span class="kw">class</span> <span class="nm">Animal</span> {
+    <span class="kw">void</span> <span class="fn">speak</span>() { System.out.println(<span class="st">"..."</span>); }
+}
+<span class="kw">class</span> <span class="nm">Dog</span> <span class="kw">extends</span> <span class="nm">Animal</span> {
+    <span class="op">@Override</span>
+    <span class="kw">void</span> <span class="fn">speak</span>() { System.out.println(<span class="st">"Woof!"</span>); }
+}
+<span class="cm">// Runtime polymorphism:</span>
+<span class="nm">Animal</span> a = <span class="kw">new</span> <span class="nm">Dog</span>();  <span class="cm">// Parent ref → Child obj</span>
+a.<span class="fn">speak</span>();  <span class="cm">// Prints "Woof!" — decided at RUNTIME</span>
+</code></pre>
+      </div>
+    </div>
+
+    <!-- ── TOPIC 3: CONSTRUCTORS ── -->
+    <div class="topic-card" id="t-constructors">
+      <div class="topic-header">
+        <span class="topic-tag">Topic 3</span>
+        <h3>🏗️ Constructors — Order &amp; Types</h3>
+      </div>
+      <div class="topic-body">
+        <div class="question-block">
+          <strong>Past Paper Q (May 2025, Q1-7)</strong>
+          In which order are constructors called in different situations: no constructor, multiple constructors, or only a parameterized constructor with no parameterless constructor?
+        </div>
+        <div class="answer-block">
+          <h4>Answer — 3 Scenarios</h4>
+          <table>
+            <tr>
+              <th>Scenario</th>
+              <th>What Java Does</th>
+            </tr>
+            <tr>
+              <td>No constructor defined</td>
+              <td>Java provides a <strong>default no-arg constructor</strong> automatically. Fields get default values (0, null, false).</td>
+            </tr>
+            <tr>
+              <td>Multiple constructors (overloading)</td>
+              <td>Java calls the one matching the argument types/count. One may call another using <code>this()</code>. Parent's is called first via implicit/explicit <code>super()</code>.</td>
+            </tr>
+            <tr>
+              <td>Only parameterized constructor, no no-arg</td>
+              <td>Java does NOT provide default. <code>new MyClass()</code> causes a <strong>compile error</strong>. You MUST pass arguments.</td>
+            </tr>
+          </table>
+        </div>
+        <div class="why-block">
+          <strong>💡 Constructor Call Chain in Inheritance</strong>
+          <p>When creating a child object, Java ALWAYS calls the parent constructor first. If the child constructor doesn't explicitly call <code>super(...)</code>, Java inserts <code>super()</code> (no-arg) automatically. If no no-arg exists in parent → compile error!</p>
+        </div>
+        <pre><code><span class="kw">class</span> <span class="nm">Parent</span> {
+    <span class="nm">Parent</span>(<span class="kw">int</span> x) { System.out.println(<span class="st">"Parent: "</span> + x); }
+}
+<span class="kw">class</span> <span class="nm">Child</span> <span class="kw">extends</span> <span class="nm">Parent</span> {
+    <span class="nm">Child</span>() {
+        <span class="kw">super</span>(10); <span class="cm">// MUST call explicitly — no no-arg parent exists!</span>
+        System.out.println(<span class="st">"Child"</span>);
+    }
+}
+<span class="cm">// Output: Parent: 10 → Child</span>
+</code></pre>
+
+        <div class="question-block" style="margin-top:24px;">
+          <strong>Past Paper Q (June 2024)</strong>
+          Write the chain of events that take place when a constructor is called.
+        </div>
+        <div class="answer-block">
+          <h4>Answer</h4>
+          <ol style="padding-left:20px; font-size:14px; line-height:2;">
+            <li>Memory is allocated on the <strong>heap</strong> for the new object</li>
+            <li>All instance variables are set to <strong>default values</strong> (0, null, false)</li>
+            <li>Parent class constructor executes (via <code>super()</code>)</li>
+            <li>The constructor body of the current class executes</li>
+            <li>Reference to the new object is returned</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TOPIC 4: EXCEPTIONS ── -->
+    <div class="topic-card" id="t-exceptions">
+      <div class="topic-header">
+        <span class="topic-tag">Topic 4</span>
+        <h3>⚠️ Exception Handling</h3>
+      </div>
+      <div class="topic-body">
+        <div class="question-block">
+          <strong>Past Paper Q (May 2025, Q1-4)</strong>
+          Write an example that demonstrates that in case of runtime error, Java programs can still execute properly using an effective exception handling mechanism. (Create a class that throws an exception to cause a runtime error that can crash the program.)
+        </div>
+        <div class="answer-block">
+          <h4>Answer — Complete Example</h4>
+        </div>
+        <pre><code><span class="kw">class</span> <span class="nm">RiskyOperation</span> {
+    <span class="kw">void</span> <span class="fn">divide</span>(<span class="kw">int</span> a, <span class="kw">int</span> b) {
+        <span class="kw">if</span> (b == 0)
+            <span class="kw">throw new</span> <span class="nm">ArithmeticException</span>(<span class="st">"Cannot divide by zero!"</span>);
+        System.out.println(<span class="st">"Result: "</span> + (a / b));
+    }
+}
+
+<span class="kw">public class</span> <span class="nm">Main</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="nm">RiskyOperation</span> r = <span class="kw">new</span> <span class="nm">RiskyOperation</span>();
+        <span class="kw">try</span> {
+            r.<span class="fn">divide</span>(10, 0);   <span class="cm">// This throws the exception</span>
+            System.out.println(<span class="st">"This line is skipped"</span>);
+        } <span class="kw">catch</span> (<span class="nm">ArithmeticException</span> e) {
+            System.out.println(<span class="st">"Caught: "</span> + e.getMessage());
+        } <span class="kw">finally</span> {
+            System.out.println(<span class="st">"Program continues normally!"</span>);
+        }
+    }
+}
+<span class="cm">/* Output:
+   Caught: Cannot divide by zero!
+   Program continues normally!        */</span>
+</code></pre>
+        <div class="why-block">
+          <strong>💡 Key Mechanism</strong>
+          <p>The <code>try</code> block wraps risky code. If an exception is <code>throw</code>n, execution jumps to the matching <code>catch</code> block — the program does NOT crash. The <code>finally</code> block always runs, whether or not an exception occurred — perfect for cleanup.</p>
+        </div>
+        <div class="pitfall-block">
+          <strong>⚠️ Examiner Trap</strong>
+          <p>The question says "create a class that THROWS an exception" — students often only show <code>try-catch</code> without writing a separate class that throws. Always write: (1) a class with a <code>throw</code> statement AND (2) a main class using <code>try-catch</code>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TOPIC 5: GENERICS ── -->
+    <div class="topic-card" id="t-generics">
+      <div class="topic-header">
+        <span class="topic-tag">Topic 5</span>
+        <h3>🔧 Java Generics</h3>
+      </div>
+      <div class="topic-body">
+        <div class="question-block">
+          <strong>Past Paper Q (June 2024, Q2-c &amp; Q3-c May 2025)</strong>
+          What is Java Generics? Give one short example. Write a generic method that adds two numbers and returns the answer (parameters and return type should be generic).
+        </div>
+        <div class="answer-block">
+          <h4>Answer</h4>
+          <p>Generics allow classes and methods to operate on <strong>any data type</strong> specified at compile-time, without losing type safety. Instead of writing separate methods for int, double, float — you write one generic method.</p>
+        </div>
+        <pre><code><span class="cm">// Generic method — T can be any Number subtype</span>
+<span class="kw">public static</span> &lt;<span class="nm">T</span> <span class="kw">extends</span> <span class="nm">Number</span>&gt; <span class="kw">double</span> <span class="fn">add</span>(<span class="nm">T</span> a, <span class="nm">T</span> b) {
+    <span class="kw">return</span> a.<span class="fn">doubleValue</span>() + b.<span class="fn">doubleValue</span>();
+}
+
+<span class="cm">// Usage:</span>
+System.out.println(<span class="fn">add</span>(3, 5));       <span class="cm">// 8.0 (Integer)</span>
+System.out.println(<span class="fn">add</span>(2.5, 1.5));   <span class="cm">// 4.0 (Double)</span>
+</code></pre>
+        <div class="why-block">
+          <strong>💡 Why Generics?</strong>
+          <p>Without generics, you'd need <code>addInts()</code>, <code>addDoubles()</code>, etc. Generics collapse this into one method. The <code>&lt;T extends Number&gt;</code> constraint ensures only numeric types are passed — the compiler enforces this at compile time.</p>
+        </div>
+        <div class="pitfall-block">
+          <strong>⚠️ Pitfall</strong>
+          <p>You cannot do arithmetic directly on a generic type T (e.g., <code>a + b</code> won't compile). You must call <code>.doubleValue()</code> or <code>.intValue()</code> methods from the Number class. That's why the bound <code>extends Number</code> is required.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TOPIC 6: DEEP vs SHALLOW COPY ── -->
+    <div class="topic-card" id="t-copy">
+      <div class="topic-header">
+        <span class="topic-tag">Topic 6</span>
+        <h3>📋 Deep vs Shallow Copy</h3>
+      </div>
+      <div class="topic-body">
+        <div class="question-block">
+          <strong>Past Paper Q (June 2024 Q2-e &amp; May 2025 Q3-b)</strong>
+          What is deep and shallow copy of an array of objects? How many ways can a copy of an object be created? Write code to create deep and shallow copies of a simple class Line (which contains an int and an object of class Point).
+        </div>
+        <div class="answer-block">
+          <h4>Answer — Conceptual Difference</h4>
+          <table>
+            <tr>
+              <th></th>
+              <th>Shallow Copy</th>
+              <th>Deep Copy</th>
+            </tr>
+            <tr>
+              <td><strong>What's copied</strong></td>
+              <td>Copies references, not nested objects</td>
+              <td>Copies everything, including nested objects</td>
+            </tr>
+            <tr>
+              <td><strong>Independence</strong></td>
+              <td>Changing inner object in copy affects original</td>
+              <td>Fully independent — no shared references</td>
+            </tr>
+            <tr>
+              <td><strong>Cost</strong></td>
+              <td>Faster, less memory</td>
+              <td>Slower, more memory</td>
+            </tr>
+          </table>
+        </div>
+        <pre><code><span class="kw">class</span> <span class="nm">Point</span> {
+    <span class="kw">int</span> x, y;
+    <span class="nm">Point</span>(<span class="kw">int</span> x, <span class="kw">int</span> y) { <span class="kw">this</span>.x = x; <span class="kw">this</span>.y = y; }
+}
+
+<span class="kw">class</span> <span class="nm">Line</span> {
+    <span class="kw">int</span> length;
+    <span class="nm">Point</span> p;
+
+    <span class="nm">Line</span>(<span class="kw">int</span> len, <span class="nm">Point</span> pt) { length = len; p = pt; }
+
+    <span class="cm">// SHALLOW COPY — copies reference to p</span>
+    <span class="nm">Line</span> <span class="fn">shallowCopy</span>() {
+        <span class="kw">return new</span> <span class="nm">Line</span>(length, p);  <span class="cm">// same Point object!</span>
+    }
+
+    <span class="cm">// DEEP COPY — creates a new Point object</span>
+    <span class="nm">Line</span> <span class="fn">deepCopy</span>() {
+        <span class="nm">Point</span> newPoint = <span class="kw">new</span> <span class="nm">Point</span>(p.x, p.y); <span class="cm">// new Point!</span>
+        <span class="kw">return new</span> <span class="nm">Line</span>(length, newPoint);
+    }
+}
+</code></pre>
+        <div class="why-block">
+          <strong>💡 3 Ways to Copy an Object</strong>
+          <p>1. <strong>Assignment operator</strong> — <code>Line l2 = l1</code> → copies only reference (no new object!)<br>
+          2. <strong>Shallow copy</strong> — new object, but nested objects are shared<br>
+          3. <strong>Deep copy</strong> — new object with entirely new copies of nested objects</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TOPIC 7: INTERFACES ── -->
+    <div class="topic-card" id="t-interfaces">
+      <div class="topic-header">
+        <span class="topic-tag">Topic 7</span>
+        <h3>📐 Interfaces &amp; Anonymous Objects</h3>
+      </div>
+      <div class="topic-body">
+        <div class="question-block">
+          <strong>Past Paper Q (May 2025, Q3-d)</strong>
+          Create an anonymous object of an interface (which has only one method) and call its method.
+        </div>
+        <div class="answer-block">
+          <h4>Answer</h4>
+          <p>An <strong>anonymous object</strong> is an object created without assigning it to a variable. For interfaces, Java allows creating an anonymous class that implements the interface inline.</p>
+        </div>
+        <pre><code><span class="cm">// Step 1: Define the interface</span>
+<span class="kw">interface</span> <span class="nm">Greeter</span> {
+    <span class="kw">void</span> <span class="fn">greet</span>();
+}
+
+<span class="kw">public class</span> <span class="nm">Main</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="cm">// Step 2: Create anonymous object AND call method</span>
+        <span class="kw">new</span> <span class="nm">Greeter</span>() {
+            <span class="kw">public void</span> <span class="fn">greet</span>() {
+                System.out.println(<span class="st">"Hello from anonymous object!"</span>);
+            }
+        }.<span class="fn">greet</span>();  <span class="cm">// .greet() called immediately!</span>
+    }
+}
+</code></pre>
+        <div class="why-block">
+          <strong>💡 Why Anonymous Objects?</strong>
+          <p>When you need a one-time implementation and don't want to create a full named class. Very common in GUI event listeners in Java Swing/AWT. The syntax <code>new Interface() { ... }.method()</code> creates and calls in one line.</p>
+        </div>
+
+        <div class="question-block" style="margin-top:24px;">
+          <strong>Past Paper Q (June 2024)</strong>
+          Using Test=new Gamma(), write output of: test.setValues(); System.out.println("test.a= " + test.a + " test.b =" + test.b);
+        </div>
+        <div class="answer-block">
+          <h4>Answer — Tracing Through Inheritance</h4>
+          <p>Gamma extends Alpha and implements Test. Gamma's <code>setValues()</code>: sets <code>this.a=10</code> (Gamma's own a), <code>super.a=20</code> (Alpha's a), <code>b=30</code>.<br><br>
+          <code>test</code> is of type <strong>Test</strong> (interface). It references a <strong>Gamma</strong> object. When accessing <code>test.a</code>, it accesses Gamma's inherited field from Alpha (the <code>a</code> in scope = <code>super.a = 20</code> after setValues). <code>test.b = 30</code>.</p>
+        </div>
+        <div class="output-box">
+          <div class="label">📤 Output</div>
+          <div class="output-line"><span class="txt">test.a= 20  test.b =30</span><span class="note">← super.a=20 from Gamma.setValues()</span></div>
+        </div>
+        <div class="pitfall-block">
+          <strong>⚠️ This is a classic PIEAS trap question</strong>
+          <p>The confusion is between Gamma's local <code>a</code> (=10) and Alpha's <code>a</code> (=20 after super.a=20). Since the reference is typed as <code>Test</code>, and Test only sees Alpha's contract, <code>test.a</code> resolves to the Alpha-level field which was set to 20. Students who pick 10 are wrong.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TOPIC 8: LAYOUT MANAGERS ── -->
+    <div class="topic-card" id="t-gui">
+      <div class="topic-header">
+        <span class="topic-tag">Topic 8</span>
+        <h3>🖥️ LayoutManagers in Java GUI</h3>
+      </div>
+      <div class="topic-body">
+        <div class="question-block">
+          <strong>Past Paper Q (May 2025, Q1-8)</strong>
+          How do LayoutManagers in Java help create better GUI? Explain using any layout manager. (No code required.)
+        </div>
+        <div class="answer-block">
+          <h4>Answer</h4>
+          <p>A <strong>LayoutManager</strong> is a Java interface that automatically manages the size and position of components (buttons, text fields, etc.) inside a container. Without one, you'd need to manually specify pixel coordinates for every element — which breaks when the window is resized.</p>
+          <table>
+            <tr><th>Layout Manager</th><th>Behavior</th></tr>
+            <tr><td>FlowLayout</td><td>Places components left-to-right, wraps to next line (like text)</td></tr>
+            <tr><td>BorderLayout</td><td>Divides container into North, South, East, West, Center</td></tr>
+            <tr><td>GridLayout</td><td>Divides into equal-sized rows and columns</td></tr>
+            <tr><td>BoxLayout</td><td>Stacks components vertically or horizontally</td></tr>
+          </table>
+          <p style="margin-top:12px;"><strong>Example — BorderLayout:</strong> A chat app could use BorderLayout: message history in Center, text input at South, contact list at West, toolbar at North. The layout auto-resizes everything when the window changes size.</p>
+        </div>
+        <div class="why-block">
+          <strong>💡 Why This Matters</strong>
+          <p>LayoutManagers make GUIs <strong>platform-independent and resizable</strong>. Different screens have different resolutions — hardcoded pixel positions look broken on different machines. LayoutManagers handle this automatically, which is core to Java's "Write Once, Run Anywhere" philosophy.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /topic-grid -->
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 2 — OUTPUT TRACING (Q2 Paper Analysis)
+══════════════════════════════════════════════════════════ -->
+<section id="output-trace">
+  <div class="section-header">
+    <div class="section-icon icon-teal" style="background:rgba(44,184,184,0.12);">💻</div>
+    <div>
+      <div class="section-number">Section 02</div>
+      <h2>Output Tracing — Step-by-Step</h2>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header">
+      <span class="topic-tag">Q2 May 2025</span>
+      <h3>Point &amp; Line2D Class — Complete Trace</h3>
+    </div>
+    <div class="topic-body">
+      <p style="margin-bottom:16px; font-size:14.5px;">The exam asks you to trace through a program with a <code>Point</code> class (x, y) and <code>Line2D</code> class (start, end Points). Here is the complete annotated trace:</p>
+
+      <pre><code><span class="cm">// Line 30: Point point1 = new Point(10, 20)  → x=10, y=20</span>
+<span class="cm">// Line 31: Point point2 = new Point(15, 30)  → x=15, y=30</span>
+<span class="cm">// Line 32: Line2D line  = new Line2D(point1, point2)</span>
+<span class="cm">//          → start = point1 (10,20), end = point2 (15,30)</span>
+<span class="cm">// Line 34: line.showLine() calls:</span>
+<span class="cm">//   System.out.print("Line starts at")  → print (no newline)</span>
+<span class="cm">//   start.show() → System.out.println("+x+","+"y+")  x=10, y=20</span>
+<span class="cm">//   System.out.print("Line ends at")</span>
+<span class="cm">//   end.show()   → x=15, y=30</span>
+<span class="cm">// Line 36: point1.x = 200  → point1 (and start) now x=200</span>
+<span class="cm">// Line 37: point1.y = 50   → point1 (and start) now y=50</span>
+<span class="cm">// Line 38: line.showLine()  → uses SAME point1 object</span>
+<span class="cm">// Line 39: line.start.x = 1000</span>
+<span class="cm">// Line 40: line.start.y = 2000</span>
+<span class="cm">// Line 41: point1.show() → x=1000, y=2000</span>
+<span class="cm">// Line 43: point1 = null  (reference cleared)</span>
+<span class="cm">// Line 44: point2 = null</span>
+<span class="cm">// Line 45: line.showLine() → start still valid (10,20 original? NO!)</span>
+<span class="cm">//   line.start is the SAME object — now x=1000, y=2000</span>
+</code></pre>
+
+      <div class="output-box">
+        <div class="label">📤 Complete Program Output</div>
+        <div class="output-line"><span class="txt">Line starts at 10, 20</span><span class="note">← line 34, first showLine()</span></div>
+        <div class="output-line"><span class="txt">Line ends at 15, 30</span></div>
+        <div class="output-line"><span class="txt">Line starts at 200, 50</span><span class="note">← line 38, point1 modified</span></div>
+        <div class="output-line"><span class="txt">Line ends at 15, 30</span></div>
+        <div class="output-line"><span class="txt">1000, 2000</span><span class="note">← line 41, point1.show()</span></div>
+        <div class="output-line"><span class="txt">Line starts at 1000, 2000</span><span class="note">← line 45, start = same obj</span></div>
+        <div class="output-line"><span class="txt">Line ends at 15, 30</span><span class="note">← end (point2) still valid</span></div>
+      </div>
+
+      <div class="why-block" style="margin-top:18px;">
+        <strong>💡 Key Insight — Reference Aliasing</strong>
+        <p>This question tests whether you understand that Java objects are passed <strong>by reference</strong>. When <code>line = new Line2D(point1, point2)</code> is called, <code>line.start</code> and <code>point1</code> point to the <strong>same</strong> object in memory. Modifying either affects both. Setting <code>point1 = null</code> only clears the local variable — the object still exists because <code>line.start</code> holds a reference to it.</p>
+      </div>
+
+      <div class="pitfall-block" style="margin-top:14px;">
+        <strong>⚠️ Most Common Error</strong>
+        <p>Students think <code>point1 = null</code> destroys the object. It doesn't! It just removes one reference. The object survives as long as ANY reference points to it. This is why <code>line.showLine()</code> after nulling still works.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alpha/Beta output trace -->
+  <div class="topic-card" style="margin-top:28px;">
+    <div class="topic-header">
+      <span class="topic-tag">Q1 June 2024</span>
+      <h3>Alpha/Beta Inheritance — Complete Output Trace</h3>
+    </div>
+    <div class="topic-body">
+      <pre><code><span class="cm">// Alpha: int a=1, b=1
+// Alpha(): a=1, b=1
+// Alpha(int x): a+=x → a=1+x; b+=x → b=1+x
+// Alpha(int a, int b): this.a+=a → a=1+a; this.b+=b → b=1+b
+// Beta extends Alpha: int a=1
+// Beta(): super(3) → Alpha(int x) where x=3 → Alpha.a=4, Alpha.b=4
+//         this.a += super.a → Beta.a = 1+4 = 5
+
+// Line 15: Alpha a = new Alpha()  → a=1, b=1
+// Line 16: println "Alpha.a="+a.a+" Alpha.b="+a.b → Alpha.a= 1 Alpha.b= 1
+
+// Line 17: a = new Alpha(5) → Alpha(x=5): a+=5 → a=6, b+=5 → b=6
+// Line 18: println → Alpha.a= 6 Alpha.b= 6
+
+// Line 19: a = new Alpha(10,10) → a+=10 → a=11, b+=10 → b=11
+// Line 20: println → Alpha.a= 11 Alpha.b= 11
+
+// Line 21: a.setValues() → a=100, b=200
+// Line 22: println → a= 100 b= 200
+
+// Line 23: a = new Beta()
+//   Beta() calls super(3) → Alpha.a=1+3=4, Alpha.b=1+3=4
+//   then this.a += super.a → Beta's local a = 1+4 = 5
+// Line 24: a.setValues() → Beta.setValues: this.a=10, super.a=20, b=30
+// Line 25: println "a="+a.a+" b="+a.b
+//   a is typed as Alpha → a.a refers to Alpha's a field = super.a = 20
+//   b = 30
+</span></code></pre>
+
+      <div class="output-box">
+        <div class="label">📤 Complete Output</div>
+        <div class="output-line"><span class="txt"> Alpha.a= 1 Alpha.b= 1</span></div>
+        <div class="output-line"><span class="txt"> Alpha.a= 6 Alpha.b= 6</span></div>
+        <div class="output-line"><span class="txt"> Alpha.a= 11 Alpha.b= 11</span></div>
+        <div class="output-line"><span class="txt">a= 100 b= 200</span></div>
+        <div class="output-line"><span class="txt">a= 20 b= 30</span><span class="note">← Beta's setValues, but a.a resolves to Alpha's a=20</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 3 — CODE WRITING (Q3)
+══════════════════════════════════════════════════════════ -->
+<section id="code-writing">
+  <div class="section-header">
+    <div class="section-icon icon-green">✍️</div>
+    <div>
+      <div class="section-number">Section 03</div>
+      <h2>Code Writing Questions — Model Answers</h2>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header">
+      <span class="topic-tag">Q3-a May 2025</span>
+      <h3>Book Class — 3 Constructors</h3>
+    </div>
+    <div class="topic-body">
+      <div class="question-block">
+        A class with two attributes and three constructors: parameterless, single-parameter, and two-parameter. Name the class Book, use attributes price and title.
+      </div>
+      <pre><code><span class="kw">class</span> <span class="nm">Book</span> {
+    <span class="kw">double</span> price;
+    <span class="nm">String</span> title;
+
+    <span class="cm">// 1. Parameterless constructor — default values</span>
+    <span class="nm">Book</span>() {
+        price = 0.0;
+        title = <span class="st">"Unknown"</span>;
+    }
+
+    <span class="cm">// 2. Single-parameter constructor</span>
+    <span class="nm">Book</span>(<span class="kw">double</span> price) {
+        <span class="kw">this</span>.price = price;
+        <span class="kw">this</span>.title = <span class="st">"Unknown"</span>;
+    }
+
+    <span class="cm">// 3. Two-parameter constructor</span>
+    <span class="nm">Book</span>(<span class="kw">double</span> price, <span class="nm">String</span> title) {
+        <span class="kw">this</span>.price = price;
+        <span class="kw">this</span>.title = title;
+    }
+
+    <span class="kw">void</span> <span class="fn">display</span>() {
+        System.out.println(title + <span class="st">" — Rs."</span> + price);
+    }
+}
+</code></pre>
+    </div>
+  </div>
+
+  <div class="topic-card" style="margin-top:28px;">
+    <div class="topic-header">
+      <span class="topic-tag">June 2024 Q2-b / Overloading vs Overriding</span>
+      <h3>Overloading vs Overriding — Lines &amp; Marks</h3>
+    </div>
+    <div class="topic-body">
+      <div class="question-block">
+        Is there any overloading/overriding in the Alpha/Beta/Gamma code? Just write the line numbers.
+      </div>
+      <div class="answer-block">
+        <h4>Overloading (same method name, different parameters):</h4>
+        <p>Lines <strong>3, 6, 9</strong> — Three versions of the <code>Alpha()</code> constructor with different parameters. That's constructor overloading.</p>
+        <h4 style="margin-top:14px;">Overriding (child redefines parent method):</h4>
+        <p>Lines <strong>34–38</strong> — <code>Beta.setValues()</code> overrides <code>Alpha.setValues()</code> (lines 12–13). Lines <strong>44–48</strong> — <code>Gamma.setValues()</code> also overrides <code>Alpha.setValues()</code>.</p>
+      </div>
+      <div class="why-block">
+        <strong>💡 Quick ID Rules</strong>
+        <p><strong>Overloading:</strong> Same class, same name, different signatures. Resolved at compile time.<br>
+        <strong>Overriding:</strong> Different classes (parent–child), same name and signature. Resolved at runtime. Must use <code>@Override</code> annotation for clarity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 4 — PRO TIPS & TRICKS
+══════════════════════════════════════════════════════════ -->
+<section id="tips">
+  <div class="section-header">
+    <div class="section-icon icon-gold">⚡</div>
+    <div>
+      <div class="section-number">Section 04</div>
+      <h2>Pro Tips, Tricks &amp; Pitfalls</h2>
+    </div>
+  </div>
+
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">🎯</div>
+      <h4>Output Tracing Strategy — The 3-Column Method</h4>
+      <p>Always draw three columns before tracing: <strong>Variable | Value | Notes</strong>. Track every variable change line by line. For object references, draw arrows to show which objects are shared. Never assume — always trace.</p>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-icon">🧬</div>
+      <h4>Constructor Order Rule</h4>
+      <ul>
+        <li><strong>super()</strong> is ALWAYS first in a child constructor</li>
+        <li>If you don't write it, Java inserts <code>super()</code> (no-arg) automatically</li>
+        <li>If parent has no no-arg constructor → compile error</li>
+        <li>Order: Parent → Child (grandparent first if 3 levels)</li>
+      </ul>
+    </div>
+
+    <div class="tip-card trap-card">
+      <div class="tip-icon">🪤</div>
+      <h4>Examiner Traps to Watch For</h4>
+      <ul>
+        <li><strong>null references:</strong> Setting ref to null doesn't delete the object</li>
+        <li><strong>Field hiding:</strong> Child has same field name as parent — both exist separately</li>
+        <li><strong>+=</strong> in constructors: <code>a += a</code> means <code>a = a(current) + parameter</code></li>
+        <li><strong>Interface reference:</strong> Can only access interface methods, not extra child methods</li>
+        <li><strong>setValues() vs field access:</strong> Check WHICH class's fields are modified</li>
+      </ul>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-icon">📝</div>
+      <h4>Short Answer Formula (8-mark questions)</h4>
+      <p>For theory questions, use this structure:</p>
+      <ul>
+        <li><strong>Define</strong> the concept in 1 sentence</li>
+        <li><strong>When to use</strong> it (1–2 bullet points)</li>
+        <li><strong>Advantage</strong> it provides</li>
+        <li><strong>Mini example</strong> if possible (even pseudo-code)</li>
+      </ul>
+      <p style="margin-top:8px;">This formula reliably earns full marks at PIEAS.</p>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-icon">🔍</div>
+      <h4>Generic Methods — 2-Minute Template</h4>
+      <ul>
+        <li>Start with <code>&lt;T&gt;</code> before return type</li>
+        <li>Add <code>extends Number</code> if arithmetic is needed</li>
+        <li>Use <code>.doubleValue()</code> for math operations</li>
+        <li>Return type can be T or double/int as needed</li>
+      </ul>
+    </div>
+
+    <div class="tip-card trap-card">
+      <div class="tip-icon">⚡</div>
+      <h4>Exception Handling — Never Forget</h4>
+      <ul>
+        <li>Question asks to "create a class that throws" → write a separate class with <code>throw new ExceptionType()</code></li>
+        <li>Always show <code>try { } catch(E e) { } finally { }</code></li>
+        <li>finally always runs — even after return statements</li>
+        <li>Checked exceptions must be declared with <code>throws</code></li>
+      </ul>
+    </div>
+
+    <div class="memory-hook" style="grid-column: 1 / -1;">
+      <h4>🧠 Memory Hooks — OOP's 4 Pillars</h4>
+      <span class="acronym">PIEA</span>
+      <ul>
+        <li><strong>P — Polymorphism:</strong> One interface, many implementations (overloading + overriding)</li>
+        <li><strong>I — Inheritance:</strong> IS-A relationship, code reuse, extend parent class</li>
+        <li><strong>E — Encapsulation:</strong> Hide data with private fields + public getters/setters</li>
+        <li><strong>A — Abstraction:</strong> Show only what's necessary (abstract classes, interfaces)</li>
+      </ul>
+      <p style="margin-top:14px;">For Interface vs Inheritance: <strong>"CAPABILITY vs IDENTITY"</strong> — Interface = capability (can fly, can swim); Inheritance = identity (IS-A vehicle, IS-A animal)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 5 — MOCK EXAM
+══════════════════════════════════════════════════════════ -->
+<section id="mock">
+  <div class="section-header">
+    <div class="section-icon icon-red">📝</div>
+    <div>
+      <div class="section-number">Section 05</div>
+      <h2>Predictive Mock Exam Paper</h2>
+    </div>
+  </div>
+
+  <div class="exam-header">
+    <h3>PAKISTAN INSTITUTE OF ENGINEERING AND APPLIED SCIENCES</h3>
+    <p>Department of Computer and Information Sciences</p>
+    <p style="margin-top:8px; color:rgba(255,255,255,0.8);">BS(CIS) 2nd Semester · CIS-121 Object Oriented Programming · Terminal Exam</p>
+    <div class="exam-meta">
+      <span><strong>Total Marks:</strong> 70</span>
+      <span><strong>Duration:</strong> 180 min</span>
+      <span><strong>Date:</strong> [Exam Day]</span>
+      <span><strong>No. of Questions:</strong> 3</span>
+    </div>
+  </div>
+  <div class="exam-body">
+
+    <div class="exam-note">
+      📌 Attempt ALL questions. Write clearly. For Q3-b, you may leave code blocks and fill in exam. Show all working for Q2.
+    </div>
+
+    <!-- Q1 -->
+    <div class="exam-section">
+      <div class="exam-section-title">
+        <span>Q1 — Write Short Answers &nbsp;&nbsp; (Attempt any 5 from 8)</span>
+        <span class="marks">Marks: 8×5 = 40</span>
+      </div>
+
+      <div class="exam-q">
+        <span class="q-num">1.</span>
+        <span class="q-text">What is <strong>composition</strong> in object-oriented programming? How does it differ from inheritance? Give a brief real-world example to distinguish the two.</span>
+        <span class="q-marks">[8 marks]</span>
+      </div>
+      <div class="exam-q">
+        <span class="q-num">2.</span>
+        <span class="q-text">Explain the concept of <strong>method overriding</strong> and write the three conditions that must be satisfied for overriding to occur.</span>
+        <span class="q-marks">[8 marks]</span>
+      </div>
+      <div class="exam-q">
+        <span class="q-num">3.</span>
+        <span class="q-text">What is the difference between a <strong>checked</strong> and an <strong>unchecked</strong> exception in Java? Give one example of each, and state when a programmer must handle or declare them.</span>
+        <span class="q-marks">[8 marks]</span>
+      </div>
+      <div class="exam-q">
+        <span class="q-num">4.</span>
+        <span class="q-text">What are <strong>abstract classes</strong> in Java? In what situations would you prefer an abstract class over an interface? Identify two key differences.</span>
+        <span class="q-marks">[8 marks]</span>
+      </div>
+      <div class="exam-q">
+        <span class="q-num">5.</span>
+        <span class="q-text">Define <strong>encapsulation</strong> and explain how private fields with public getters/setters enforce it. What problem does this solve that public fields cannot?</span>
+        <span class="q-marks">[8 marks]</span>
+      </div>
+      <div class="exam-q">
+        <span class="q-num">6.</span>
+        <span class="q-text">What is a <strong>static method</strong>? Explain what it means for a method to belong to the class rather than an instance. In which situations is a static method preferable? (No examples required.)</span>
+        <span class="q-marks">[8 marks]</span>
+      </div>
+      <div class="exam-q">
+        <span class="q-num">7.</span>
+        <span class="q-text">Explain what happens when <code>super()</code> is not explicitly called in a child class constructor. What is the requirement on the parent class, and what error occurs if that requirement is not met?</span>
+        <span class="q-marks">[8 marks]</span>
+      </div>
+      <div class="exam-q">
+        <span class="q-num">8.</span>
+        <span class="q-text">Explain the purpose and usage of <strong>Java's <code>final</code> keyword</strong> applied to: (a) a variable, (b) a method, (c) a class. Give the effect of each.</span>
+        <span class="q-marks">[8 marks]</span>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="exam-section">
+      <div class="exam-section-title">
+        <span>Q2 — Write the Output of the Following Program</span>
+        <span class="marks">Marks: [10]</span>
+      </div>
+      <pre style="background:#f8fafc; border:1px solid #dde5f0; color:#1c2637; font-size:13px; border-radius:10px; padding:20px;"><code style="color:#1c2637; font-family:'Source Code Pro', monospace;">public class Vehicle {
+    String type;
+    int speed;
+
+    Vehicle() { type = "Unknown"; speed = 0; }
+    Vehicle(String t) { type = t; speed = 100; }
+    Vehicle(String t, int s) { this.type = t; this.speed = s; }
+
+    public void display() {
+        System.out.println("Type: " + type + " Speed: " + speed);
+    }
+}
+
+public class Car extends Vehicle {
+    int doors;
+
+    Car() { super("Car"); doors = 4; }
+    Car(int d) { super("Car", 200); doors = d; }
+
+    public void display() {
+        System.out.println("Type: " + type + " Speed: " + speed + " Doors: " + doors);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Vehicle v1 = new Vehicle();
+        v1.display();
+
+        Vehicle v2 = new Vehicle("Bike");
+        v2.display();
+
+        Car c1 = new Car();
+        c1.display();
+
+        Vehicle v3 = new Car(2);
+        v3.display();
+
+        v3 = new Vehicle("Truck", 80);
+        v3.display();
+    }
+}</code></pre>
+    </div>
+
+    <!-- Q3 -->
+    <div class="exam-section">
+      <div class="exam-section-title">
+        <span>Q3 — Write Code According to Specifications</span>
+        <span class="marks">Marks: 5×4 = 20</span>
+      </div>
+
+      <div class="exam-q">
+        <span class="q-num">a.</span>
+        <span class="q-text">Write a class <code>Student</code> with attributes <code>name</code> (String) and <code>gpa</code> (double). Include: a parameterless constructor, a constructor with one parameter (name only), and a constructor with both parameters. Include a method <code>printInfo()</code> that prints the student's details.</span>
+        <span class="q-marks">[5 marks]</span>
+      </div>
+      <div class="exam-q">
+        <span class="q-num">b.</span>
+        <span class="q-text">Write a class <code>Animal</code> with a method <code>sound()</code> and two subclasses <code>Dog</code> and <code>Cat</code> each overriding <code>sound()</code>. In <code>main()</code>, create an array of type <code>Animal[]</code> with 3 elements (mix of Dog and Cat), then loop through and call <code>sound()</code> on each — demonstrating runtime polymorphism.</span>
+        <span class="q-marks">[5 marks]</span>
+      </div>
+      <div class="exam-q">
+        <span class="q-num">c.</span>
+        <span class="q-text">Write a generic class <code>Pair&lt;T&gt;</code> with two attributes of type T, a constructor, and a method <code>swap()</code> that returns a new <code>Pair&lt;T&gt;</code> with the values swapped. Demonstrate in main with an Integer pair.</span>
+        <span class="q-marks">[5 marks]</span>
+      </div>
+      <div class="exam-q">
+        <span class="q-num">d.</span>
+        <span class="q-text">Write an interface <code>Drawable</code> with a single method <code>draw()</code>. Create an anonymous object of this interface in <code>main()</code> that prints "Drawing a shape." when <code>draw()</code> is called, and call the method immediately.</span>
+        <span class="q-marks">[5 marks]</span>
+      </div>
+    </div>
+
+  </div><!-- /exam-body -->
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 6 — ANSWER KEY
+══════════════════════════════════════════════════════════ -->
+<section id="answers">
+  <div class="section-header">
+    <div class="section-icon icon-green">🔑</div>
+    <div>
+      <div class="section-number">Section 06</div>
+      <h2>Mock Exam — Answer Key &amp; Grading Criteria</h2>
+    </div>
+  </div>
+
+  <div class="answer-key-wrapper">
+    <div class="answer-key-header">
+      <h3>🔑 Complete Answer Key</h3>
+      <span class="confidential-badge">Model Answers</span>
+    </div>
+    <div class="answer-key-body">
+
+      <!-- Q1 Answers -->
+      <div class="ak-item">
+        <h4>Q1-1: Composition vs Inheritance <span>[8 marks]</span></h4>
+        <div class="ak-answer">
+          <p><strong>Composition (HAS-A):</strong> One class contains an object of another class as a member. Example: A <code>Car</code> HAS-A <code>Engine</code>. The Engine is a separate object that can exist independently.</p>
+          <p style="margin-top:8px;"><strong>Inheritance (IS-A):</strong> One class derives from another, inheriting its properties. Example: A <code>SportsCar</code> IS-A <code>Car</code>.</p>
+          <p style="margin-top:8px;"><strong>Key Difference:</strong> Inheritance creates a tight coupling between parent and child. Composition is more flexible — you can change the Engine without changing the Car's class hierarchy. Prefer composition when the relationship doesn't clearly satisfy IS-A.</p>
+          <div class="marks-breakdown">
+            <strong>Marking Scheme</strong>
+            <ul>
+              <li>Correct definition of composition [2 marks]</li>
+              <li>Correct definition of inheritance [2 marks]</li>
+              <li>Clear distinguishing comparison [2 marks]</li>
+              <li>Real-world example for each [2 marks]</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="ak-item">
+        <h4>Q1-2: Method Overriding — 3 Conditions <span>[8 marks]</span></h4>
+        <div class="ak-answer">
+          <p>Method overriding allows a child class to provide a specific implementation of a method already defined in the parent class.</p>
+          <p style="margin-top:10px;"><strong>3 Mandatory Conditions:</strong></p>
+          <ul>
+            <li>Same method name as the parent method</li>
+            <li>Same parameter list (same types, same order)</li>
+            <li>Same or covariant return type</li>
+            <li>The method in the parent must NOT be <code>static</code>, <code>private</code>, or <code>final</code></li>
+          </ul>
+          <div class="marks-breakdown">
+            <strong>Marking Scheme</strong>
+            <ul>
+              <li>Correct definition [2 marks]</li>
+              <li>Each condition correctly stated [2 marks each = 6 marks]</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="ak-item">
+        <h4>Q1-3: Checked vs Unchecked Exceptions <span>[8 marks]</span></h4>
+        <div class="ak-answer">
+          <table>
+            <tr><th>Feature</th><th>Checked</th><th>Unchecked</th></tr>
+            <tr><td>Checked at</td><td>Compile time</td><td>Runtime</td></tr>
+            <tr><td>Must handle?</td><td>Yes — try-catch or throws declaration required</td><td>No — optional</td></tr>
+            <tr><td>Examples</td><td>IOException, SQLException, FileNotFoundException</td><td>NullPointerException, ArrayIndexOutOfBoundsException, ArithmeticException</td></tr>
+            <tr><td>Extends</td><td>Exception (but not RuntimeException)</td><td>RuntimeException</td></tr>
+          </table>
+          <div class="marks-breakdown">
+            <strong>Marking Scheme</strong>
+            <ul>
+              <li>Correct definition of checked [2 marks]</li>
+              <li>Correct definition of unchecked [2 marks]</li>
+              <li>One example of each [2 marks]</li>
+              <li>When programmer must handle [2 marks]</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="ak-item">
+        <h4>Q2: Output Tracing — Vehicle/Car Program <span>[10 marks]</span></h4>
+        <div class="ak-answer">
+          <div class="output-box">
+            <div class="label">📤 Expected Output</div>
+            <div class="output-line"><span class="txt">Type: Unknown Speed: 0</span><span class="note">← Vehicle() default constructor</span></div>
+            <div class="output-line"><span class="txt">Type: Bike Speed: 100</span><span class="note">← Vehicle("Bike") → speed hardcoded 100</span></div>
+            <div class="output-line"><span class="txt">Type: Car Speed: 100 Doors: 4</span><span class="note">← Car() → super("Car") → speed=100</span></div>
+            <div class="output-line"><span class="txt">Type: Car Speed: 200 Doors: 2</span><span class="note">← Car(2) overrides display(); v3 is Vehicle ref but Car obj → dynamic dispatch</span></div>
+            <div class="output-line"><span class="txt">Type: Truck Speed: 80</span><span class="note">← Vehicle("Truck", 80) → Vehicle.display()</span></div>
+          </div>
+          <div class="marks-breakdown">
+            <strong>Marking Scheme</strong>
+            <ul>
+              <li>Each correct line of output [2 marks each = 10 marks]</li>
+              <li>Partial credit for correct values with wrong formatting: [1 mark]</li>
+              <li>Line 4 tests dynamic dispatch — critical mark: Car.display() is called not Vehicle.display()</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="ak-item">
+        <h4>Q3-a: Student Class <span>[5 marks]</span></h4>
+        <div class="ak-answer">
+<pre><code><span class="kw">class</span> <span class="nm">Student</span> {
+    <span class="nm">String</span> name;
+    <span class="kw">double</span> gpa;
+
+    <span class="nm">Student</span>() { name = <span class="st">"Unknown"</span>; gpa = 0.0; }
+    <span class="nm">Student</span>(<span class="nm">String</span> name) { <span class="kw">this</span>.name = name; gpa = 0.0; }
+    <span class="nm">Student</span>(<span class="nm">String</span> name, <span class="kw">double</span> gpa) {
+        <span class="kw">this</span>.name = name; <span class="kw">this</span>.gpa = gpa;
+    }
+    <span class="kw">void</span> <span class="fn">printInfo</span>() {
+        System.out.println(<span class="st">"Name: "</span> + name + <span class="st">" GPA: "</span> + gpa);
+    }
+}</code></pre>
+          <div class="marks-breakdown">
+            <strong>Marking Scheme</strong>
+            <ul>
+              <li>Correct attributes (name, gpa) [1 mark]</li>
+              <li>Parameterless constructor [1 mark]</li>
+              <li>Single-param constructor [1 mark]</li>
+              <li>Two-param constructor [1 mark]</li>
+              <li>printInfo() method [1 mark]</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="ak-item">
+        <h4>Q3-b: Polymorphism with Animal Array <span>[5 marks]</span></h4>
+        <div class="ak-answer">
+<pre><code><span class="kw">class</span> <span class="nm">Animal</span> { <span class="kw">void</span> <span class="fn">sound</span>() { System.out.println(<span class="st">"..."</span>); } }
+<span class="kw">class</span> <span class="nm">Dog</span> <span class="kw">extends</span> <span class="nm">Animal</span> {
+    <span class="op">@Override</span> <span class="kw">void</span> <span class="fn">sound</span>() { System.out.println(<span class="st">"Woof!"</span>); }
+}
+<span class="kw">class</span> <span class="nm">Cat</span> <span class="kw">extends</span> <span class="nm">Animal</span> {
+    <span class="op">@Override</span> <span class="kw">void</span> <span class="fn">sound</span>() { System.out.println(<span class="st">"Meow!"</span>); }
+}
+<span class="kw">public class</span> <span class="nm">Main</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="nm">Animal</span>[] animals = { <span class="kw">new</span> <span class="nm">Dog</span>(), <span class="kw">new</span> <span class="nm">Cat</span>(), <span class="kw">new</span> <span class="nm">Dog</span>() };
+        <span class="kw">for</span> (<span class="nm">Animal</span> a : animals) a.<span class="fn">sound</span>();
+    }
+}</code></pre>
+          <div class="marks-breakdown">
+            <strong>Marking Scheme</strong>
+            <ul>
+              <li>Animal base class with sound() [1 mark]</li>
+              <li>Dog class overriding sound() [1 mark]</li>
+              <li>Cat class overriding sound() [1 mark]</li>
+              <li>Animal[] array with mixed objects [1 mark]</li>
+              <li>Loop calling sound() (demonstrates polymorphism) [1 mark]</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="ak-item">
+        <h4>Q3-c: Generic Pair Class <span>[5 marks]</span></h4>
+        <div class="ak-answer">
+<pre><code><span class="kw">class</span> <span class="nm">Pair</span>&lt;<span class="nm">T</span>&gt; {
+    <span class="nm">T</span> first, second;
+    <span class="nm">Pair</span>(<span class="nm">T</span> a, <span class="nm">T</span> b) { first = a; second = b; }
+    <span class="nm">Pair</span>&lt;<span class="nm">T</span>&gt; <span class="fn">swap</span>() { <span class="kw">return new</span> <span class="nm">Pair</span>&lt;&gt;(second, first); }
+    <span class="kw">void</span> <span class="fn">print</span>() { System.out.println(<span class="st">"("</span> + first + <span class="st">", "</span> + second + <span class="st">")"</span>); }
+}
+
+<span class="kw">public class</span> <span class="nm">Main</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="nm">Pair</span>&lt;<span class="nm">Integer</span>&gt; p = <span class="kw">new</span> <span class="nm">Pair</span>&lt;&gt;(1, 2);
+        p.<span class="fn">print</span>();           <span class="cm">// (1, 2)</span>
+        p.<span class="fn">swap</span>().<span class="fn">print</span>();   <span class="cm">// (2, 1)</span>
+    }
+}</code></pre>
+          <div class="marks-breakdown">
+            <strong>Marking Scheme</strong>
+            <ul>
+              <li>Generic class declaration with &lt;T&gt; [1 mark]</li>
+              <li>Two T attributes and constructor [1 mark]</li>
+              <li>swap() returning new Pair with values swapped [2 marks]</li>
+              <li>Demonstration in main with Integer [1 mark]</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="ak-item">
+        <h4>Q3-d: Anonymous Interface Object <span>[5 marks]</span></h4>
+        <div class="ak-answer">
+<pre><code><span class="kw">interface</span> <span class="nm">Drawable</span> {
+    <span class="kw">void</span> <span class="fn">draw</span>();
+}
+
+<span class="kw">public class</span> <span class="nm">Main</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">new</span> <span class="nm">Drawable</span>() {
+            <span class="kw">public void</span> <span class="fn">draw</span>() {
+                System.out.println(<span class="st">"Drawing a shape."</span>);
+            }
+        }.<span class="fn">draw</span>();
+    }
+}</code></pre>
+          <div class="marks-breakdown">
+            <strong>Marking Scheme</strong>
+            <ul>
+              <li>Interface Drawable with draw() method [1 mark]</li>
+              <li>Anonymous class syntax: new Drawable() { } [2 marks]</li>
+              <li>draw() implemented inside anonymous class [1 mark]</li>
+              <li>.draw() called immediately on anonymous object [1 mark]</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /answer-key-body -->
+  </div><!-- /answer-key-wrapper -->
+</section>
+
+</div><!-- /container -->
+
+<footer>
+  <strong>CIS-121 OOP Study Guide</strong> · Generated for PIEAS BS(CIS) 2nd Semester · Based on May 2025 &amp; June 2024 Terminal Exams<br>
+  <span style="margin-top:8px; display:block;">Study smart · Understand deeply · Ace the exam 🎯</span>
+</footer>
+
+</body>
+</html>
